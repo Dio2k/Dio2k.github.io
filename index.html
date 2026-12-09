@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>郭立本 Liben Guo | 清华大学航天航空学院</title>
+<meta name="description" content="郭立本（Liben Guo），清华大学航天航空学院工程力学系博士研究生，主要从事反射热成像（TRI）的系统研制、测量方法开发与应用研究，面向微纳器件、二维及异质结构的热测量与热物性表征。">
+<meta name="author" content="郭立本 Liben Guo">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="郭立本 Liben Guo | 清华大学航天航空学院">
+<meta property="og:description" content="Ph.D. candidate, Department of Engineering Mechanics, School of Aerospace Engineering, Tsinghua University. Thermoreflectance thermal imaging systems and methods, micro/nanoscale thermal metrology.">
+<meta property="og:image" content="assets/profile.jpg">
+<meta name="theme-color" content="#6b2073">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%236b2073'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' fill='white' text-anchor='middle'%3E%E9%83%AD%3C/text%3E%3C/svg%3E">
+
+<script>
+/* 渲染前确定主题与语言，避免闪烁（无 JS 时默认中文 + 浅色） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (!l) { l = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'; }
+    d.setAttribute('data-lang', l);
+    if (l === 'en') { d.setAttribute('lang', 'en'); }
+  } catch (e) {
+    d.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+
+<style>
+:root{
+  --bg:#fcfcfa;
+  --surface:#ffffff;
+  --text:#191919;
+  --muted:#6d6d71;
+  --faint:#94949a;
+  --line:#e7e6e3;
+  --accent:#75297f;
+  --accent-soft:#f5edf6;
+  --on-accent:#ffffff;
+  --sans:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  --serif:"Source Han Serif SC","Songti SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+}
+html[data-theme="dark"]{
+  --bg:#141316;
+  --surface:#1b1a1f;
+  --text:#eceaef;
+  --muted:#a6a3ad;
+  --faint:#7d7a86;
+  --line:#2b2932;
+  --accent:#c79ad3;
+  --accent-soft:#241d29;
+  --on-accent:#1a1220;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2.5px}
+::selection{background:var(--accent-soft);color:var(--text)}
+
+/* 语言切换 */
+html[data-lang="zh"] .en{display:none !important}
+html[data-lang="en"] .zh{display:none !important}
+
+/* ---------------- 布局 ---------------- */
+.page{
+  max-width:1080px;
+  margin:0 auto;
+  padding:56px 32px 64px;
+  display:grid;
+  grid-template-columns:256px minmax(0,1fr);
+  gap:0 60px;
+  align-items:start;
+}
+
+/* ---------------- 左侧栏 ---------------- */
+.sidebar{position:sticky;top:44px}
+
+.avatar{
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid var(--line);
+  box-shadow:0 14px 34px -26px rgba(20,10,30,.55);
+}
+
+.sidebar h1{
+  font-family:var(--serif);
+  font-size:1.72rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  margin:20px 0 0;
+  line-height:1.25;
+}
+.latin{
+  margin:2px 0 0;
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.affil{
+  margin:12px 0 0;
+  font-size:13px;
+  line-height:1.62;
+  color:var(--muted);
+}
+.affil b{font-weight:600;color:var(--text)}
+.mail{
+  display:inline-block;
+  margin-top:9px;
+  font-size:12.5px;
+  overflow-wrap:anywhere;
+  color:var(--muted);
+  border-bottom:1px solid transparent;
+}
+.mail:hover{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none}
+
+/* 四个联系方式：图标 + 文字 */
+.contact{
+  list-style:none;
+  margin:20px 0 0;
+  padding:14px 0 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+}
+.contact a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:8px 2px 7px;
+  border-radius:9px;
+  color:var(--muted);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  line-height:1.2;
+  transition:background .18s, color .18s;
+}
+.contact a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.contact svg{width:17px;height:17px;display:block}
+
+.prefs{display:flex;gap:6px;margin-top:14px}
+.prefs button{
+  flex:1;
+  height:28px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  border-radius:8px;
+  font:inherit;
+  font-size:11.5px;
+  letter-spacing:.06em;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:.18s;
+}
+.prefs button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.prefs svg{width:13px;height:13px}
+
+/* ---------------- 右侧内容 ---------------- */
+.content{min-width:0}
+.block{margin:0 0 46px}
+.block:last-of-type{margin-bottom:0}
+
+h2{
+  font-family:var(--serif);
+  font-size:1.16rem;
+  font-weight:600;
+  letter-spacing:.05em;
+  margin:0 0 16px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:baseline;
+  gap:.6em;
+}
+
+.about p{margin:0 0 14px;text-align:justify}
+.about p:last-child{margin-bottom:0}
+.about strong{font-weight:600}
+
+/* 方框：education / honors */
+.boxes{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  align-items:start;
+}
+.box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:18px 18px 8px;
+}
+.box h2{
+  font-size:.95rem;
+  font-family:var(--sans);
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border-bottom:0;
+  padding-bottom:0;
+  margin:0 0 4px;
+  color:var(--text);
+}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:11px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+/* 荣誉与奖励：条目不画分隔横线，时间在上、奖项在下，间距收紧 */
+#honors .list li{border-top:0;padding:6px 0}
+#honors .list li:first-child{padding-top:2px}
+#honors .list li:last-child{padding-bottom:0}
+#honors .when{margin-top:0}
+#honors .what{margin-top:2px}
+.what{display:block;font-weight:600;font-size:14px;line-height:1.5}
+.where{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.when{display:block;font-size:11.5px;color:var(--accent);letter-spacing:.06em;margin-top:3px}
+.box .sub{
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--faint);
+  font-weight:600;
+  margin:14px 0 0;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+/* 论文 */
+.pub{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 4px}
+.pub:first-of-type{border-top:0;padding-top:0}
+.pub .num{font-size:12px;color:var(--faint);line-height:1.9;letter-spacing:.02em}
+.pub h3{margin:0 0 5px;font-size:14.8px;font-weight:600;line-height:1.55}
+.pub h3 a{color:var(--text)}
+.pub h3 a:hover{color:var(--accent);text-decoration:none}
+.pub .authors{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+.pub .authors .me{color:var(--text);font-weight:600}
+.pub .venue{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.pub .venue em{font-style:italic;color:var(--text)}
+.pub .venue b{font-weight:600}
+.plinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:7px;font-size:12.5px}
+.plinks a{color:var(--accent)}
+.plinks a:hover{text-decoration:underline}
+.plinks .dim{color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;overflow-wrap:anywhere}
+
+/* 论文区标题：左侧标题 + 右侧排序按钮；上方留出一行空行 */
+#publications{padding-top:46px}
+.p-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:9px;
+  margin:0 0 16px;
+}
+.p-head h2{border-bottom:0;padding-bottom:0;margin:0}
+.sort{
+  display:inline-flex;
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--surface);
+}
+.sort button{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:11.5px;
+  letter-spacing:.05em;
+  padding:5px 11px;
+  cursor:pointer;
+  transition:background .16s, color .16s;
+}
+.sort button + button{border-left:1px solid var(--line)}
+.sort button:hover{color:var(--accent);background:var(--accent-soft)}
+.sort button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+/* 末尾 */
+.updated{
+  margin:0;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--faint);
+  letter-spacing:.05em;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width:880px){
+  .page{
+    grid-template-columns:1fr;
+    gap:34px;
+    padding:34px 22px 48px;
+  }
+  .sidebar{
+    position:static;
+    display:grid;
+    grid-template-columns:104px minmax(0,1fr);
+    gap:0 18px;
+    align-items:start;
+  }
+  .avatar{grid-row:1 / span 3;width:104px;border-radius:12px}
+  .sidebar h1{margin:0;font-size:1.45rem}
+  .latin{margin-top:1px}
+  .affil{margin-top:7px;font-size:12.5px}
+  .mail{grid-column:1 / -1;margin-top:10px}
+  .contact{grid-column:1 / -1}
+  .prefs{grid-column:1 / -1;margin-top:12px;max-width:220px}
+  .boxes{grid-template-columns:1fr}
+  .block{margin-bottom:38px}
+}
+@media (max-width:520px){
+  body{font-size:15px}
+  .page{padding:24px 16px 40px}
+  .about p{text-align:left}
+  .contact a{font-size:9.5px;letter-spacing:.02em}
+  .pub{grid-template-columns:22px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+@media print{
+  .prefs{display:none}
+  body{background:#fff;color:#000}
+  .page{display:block;max-width:none;padding:0}
+  .sidebar{position:static;margin-bottom:24px}
+  .avatar{width:120px}
+  .box{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ================= 左侧：照片 + 联系方式 ================= -->
+  <aside class="sidebar">
+    <!-- 照片：替换 assets/profile.jpg 即可，建议正方形 -->
+    <img class="avatar" src="assets/profile.jpg" alt="郭立本（Liben Guo）的照片 / Portrait of Liben Guo" width="800" height="800" decoding="async">
+
+    <h1>郭立本</h1>
+    <p class="latin">Liben Guo</p>
+
+    <p class="affil">
+      <span class="zh"><b>博士研究生</b><br>清华大学 航天航空学院<br>工程力学系<br>热科学与动力工程教育部重点实验室</span>
+      <span class="en"><b>Ph.D. Candidate</b><br>Department of Engineering Mechanics<br>School of Aerospace Engineering<br>Tsinghua University</span>
+    </p>
+
+    <!-- TODO: 换成你的真实邮箱（顶部 TODO 同样要改） -->
+    <a class="mail" href="mailto:glb23@mails.tsinghua.edu.cn">glb23@mails.tsinghua.edu.cn</a>
+
+    <ul class="contact">
+      <li>
+        <a href="mailto:glb23@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6.5 9 6 9-6"/></svg>
+          <span>Email</span>
+        </a>
+      </li>
+      <li>
+        <!-- TODO: 把 https://github.com/ 换成你的主页，例如 https://github.com/libenguo -->
+        <a href="https://github.com/Dio2k" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+      </li>
+      <li>
+        <!-- TODO: 换成你的 Google Scholar 主页，例如 https://scholar.google.com/citations?user=XXXXXXXX -->
+        <a href="https://scholar.google.com/" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 9.2 12 4.2 2.5 9.2 12 14.2z"/><path d="M6.2 11.6v4.6c0 1.5 2.6 2.8 5.8 2.8s5.8-1.3 5.8-2.8v-4.6"/><path d="M21.5 9.2v5.1"/></svg>
+          <span>Scholar</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://orcid.org/0009-0000-5457-7145" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID: 0009-0000-5457-7145">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 8.4v7.2M9.4 8.4h.01"/><path d="M12.8 8.4h1.5a3.6 3.6 0 0 1 0 7.2h-1.5z"/></svg>
+          <span>ORCID</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="prefs">
+      <button type="button" id="langBtn" aria-label="切换语言 / Switch language" title="切换语言 / Switch language">
+        <span class="zh">EN</span><span class="en">中文</span>
+      </button>
+      <button type="button" id="themeBtn" aria-label="切换深色模式 / Toggle theme" title="切换深色模式 / Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span class="zh">夜间</span><span class="en">Dark</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= 右侧：正文 ================= -->
+  <main class="content">
+
+    <!-- 1. 个人介绍 -->
+    <section class="block about" id="about">
+      <h2><span class="zh">个人简介</span><span class="en">About Me</span></h2>
+
+      <p>
+        <span class="zh">我是郭立本，清华大学航天航空学院工程力学系博士研究生（2023 年入学），在<b><a href="http://www.heatenergist.org/index.asp" target="_blank" rel="noopener">曹炳阳教授</a></b>课题组攻读博士学位，所在平台为热科学与动力工程教育部重点实验室。2023 年我在清华大学航天航空学院获工学学士学位。</span>
+        <span class="en">I am Liben Guo, a Ph.D. candidate in the Department of Engineering Mechanics, School of Aerospace Engineering, Tsinghua University (since 2023), in the group of <b><a href="http://www.heatenergist.org/index.asp" target="_blank" rel="noopener">Prof. Bingyang Cao</a></b> at the Key Laboratory for Thermal Science and Power Engineering of the Ministry of Education. I received my B.Eng. degree from the School of Aerospace Engineering, Tsinghua University in 2023.</span>
+      </p>
+
+      <p>
+        <span class="zh">我目前主要从事<b>反射热成像（Thermoreflectance Imaging, TRI）的系统研制、测量方法开发与应用研究</b>。当前工作重点围绕 TRI 系统的空间分辨率等关键指标，通过优化成像光路及数据采集与处理流程提升系统性能；同时拓展测量对象范围，使其适用于微纳器件、二维材料及异质结构的热测量与热物性表征。此前，我也开展过机器学习辅助材料设计研究，包括机器学习势函数的开发及其在晶格动力学计算中的应用，以及基于生成式模型的材料逆向设计。</span>
+        <span class="en">My current research focuses on <b>thermoreflectance imaging (TRI), covering system development, measurement methodology and applications</b>. My focus is on improving key performance metrics of the TRI system (e.g. spatial resolution) by optimizing the imaging optics and the data acquisition and processing pipeline. In parallel, I aim to extend the range of samples, enabling thermal measurements and thermophysical property characterization of micro/nanoscale devices, 2D materials, and heterostructures. Previously, I worked on machine-learning-assisted materials design, including the development of machine-learned potentials and their application to lattice dynamics calculations, as well as generative-model-based inverse design of materials.</span>
+      </p>
+
+      <p>
+        <span class="zh">欢迎就反射热成像（TRI）、微纳尺度热测量与器件热管理方向与我交流合作。</span>
+        <span class="en">I am happy to talk about TRI, micro/nanoscale thermal metrology and device thermal management.</span>
+      </p>
+    </section>
+
+    <!-- 2. Education + Honors -->
+    <div class="block boxes">
+
+      <section class="box" id="education">
+        <h2><span class="zh">教育经历</span><span class="en">Education</span></h2>
+        <ul class="list">
+          <li>
+            <span class="what"><span class="zh">清华大学 · 航天航空学院</span><span class="en">Tsinghua University</span></span>
+            <span class="where">
+              <span class="zh">工程力学 博士研究生 · 导师：<a href="http://www.heatenergist.org/index.asp" target="_blank" rel="noopener">曹炳阳</a> 教授</span>
+              <span class="en">Ph.D. in Engineering Mechanics · Advisor: <a href="http://www.heatenergist.org/index.asp" target="_blank" rel="noopener">Prof. Bingyang Cao</a></span>
+            </span>
+            <span class="when">2023.09 — <span class="zh">至今</span><span class="en">present</span></span>
+          </li>
+          <li>
+            <span class="what"><span class="zh">清华大学 · 航天航空学院</span><span class="en">Tsinghua University</span></span>
+            <span class="where">
+              <span class="zh">工程力学 工学学士</span>
+              <span class="en">B.Eng. in Engineering Mechanics</span>
+            </span>
+            <span class="when">2019.09 — 2023.06</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="box" id="honors">
+        <h2><span class="zh">荣誉与奖励</span><span class="en">Honors &amp; Awards</span></h2>
+        <ul class="list">
+          <li>
+            <span class="when">2025</span>
+            <span class="what"><span class="zh">清华大学综合奖学金</span><span class="en">Comprehensive Excellence Scholarship of Tsinghua University</span></span>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <span class="what"><span class="zh">清华大学优良毕业生</span><span class="en">Excellent Graduate of Tsinghua University</span></span>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <span class="what"><span class="zh">第十四届国际水中机器人大赛冠军（队长）</span><span class="en">Champion, the 14th International Underwater Robot Competition (team leader)</span></span>
+          </li>
+          <li>
+            <span class="when">2020 · 2021 · 2022</span>
+            <span class="what"><span class="zh">国家励志奖学金</span><span class="en">National Encouragement Scholarship</span></span>
+          </li>
+        </ul>
+
+        <!-- <h3 class="sub"><span class="zh">学术服务</span><span class="en">Service</span></h3>
+        <ul class="list">
+          <li>
+            <span class="what"><span class="zh">清华大学博士生暑期宣讲 · 主讲</span><span class="en">Invited speaker, Tsinghua doctoral summer outreach</span></span>
+            <span class="where"><span class="zh">河南封丘一中</span><span class="en">Fengqiu No.1 High School, Henan</span></span>
+            <span class="when">2025.07</span>
+          </li>
+        </ul> -->
+        <!-- TODO: 有更多奖项（奖学金、优秀毕业生、竞赛等）时，按上面的 <li> 格式继续添加 -->
+      </section>
+
+    </div>
+
+    <!-- 3. 论文 -->
+    <section class="block" id="publications">
+      <div class="p-head">
+        <h2><span class="zh">发表论文</span><span class="en">Publications</span></h2>
+        <div class="sort" role="group" aria-label="论文排序 / Sort publications">
+          <button type="button" data-sort="default" aria-pressed="true"><span class="zh">默认</span><span class="en">Default</span></button>
+          <button type="button" data-sort="new" aria-pressed="false"><span class="zh">最新</span><span class="en">Newest</span></button>
+          <button type="button" data-sort="old" aria-pressed="false"><span class="zh">最早</span><span class="en">Oldest</span></button>
+        </div>
+      </div>
+
+      <!-- 论文列表：默认顺序即下面的书写顺序；排序按钮只改变显示顺序，不写入文件。
+           新增论文时复制一个 <article class="pub" data-date="YYYY-MM">，data-date 用于按时间排序。 -->
+      <div id="pubList">
+
+        <article class="pub" data-date="2025-04">
+          <span class="num">[1]</span>
+          <div>
+            <h3><a href="https://doi.org/10.1038/s41524-025-01592-8" target="_blank" rel="noopener">Generative deep learning for predicting ultrahigh lattice thermal conductivity materials</a></h3>
+            <p class="authors"><span class="me">L. Guo</span>, Y. Liu, Z. Chen, H. Yang, D. Donadio, B. Cao</p>
+            <p class="venue"><em>npj Computational Materials</em> <b>11</b>, 97 (2025)</p>
+            <div class="plinks">
+              <a href="https://doi.org/10.1038/s41524-025-01592-8" target="_blank" rel="noopener">[Paper]</a>
+              <span class="dim">doi:10.1038/s41524-025-01592-8</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" data-date="2025-02">
+          <span class="num">[2]</span>
+          <div>
+            <h3><a href="https://doi.org/10.1063/5.0251119" target="_blank" rel="noopener">Lattice dynamics modeling of thermal transport in solids using machine-learned atomic cluster expansion potentials: A tutorial</a></h3>
+            <p class="authors"><span class="me">L. Guo</span>, Y. Liu, L. Yang, B. Cao</p>
+            <p class="venue"><em>Journal of Applied Physics</em> <b>137</b>, 081101 (2025) · Tutorial</p>
+            <div class="plinks">
+              <a href="https://doi.org/10.1063/5.0251119" target="_blank" rel="noopener">[Paper]</a>
+              <span class="dim">doi:10.1063/5.0251119</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub" data-date="2026-08">
+          <span class="num">[3]</span>
+          <div>
+            <h3><a href="https://doi.org/10.7498/aps.75.20260538" target="_blank" rel="noopener"><span class="zh">悬空透明二维热整流器件的热反射温度场测量方法</span><span class="en">A thermoreflectance temperature imaging method for suspended transparent 2D thermal rectifiers</span></a></h3>
+            <p class="authors">
+              <span class="zh"><span class="me">郭立本</span>, 谢思齐, 刘智珂, 丁文扬, 王海东, 曹炳阳</span>
+              <span class="en"><span class="me">L. Guo</span>, S. Xie, Z. Liu, W. Ding, H. Wang, B. Cao</span>
+            </p>
+            <p class="venue"><span class="zh"><em>物理学报</em></span><span class="en"><em>Acta Physica Sinica</em></span> <b>75</b>(16), 160808 (2026)</p>
+            <div class="plinks">
+              <a href="https://doi.org/10.7498/aps.75.20260538" target="_blank" rel="noopener">[Paper]</a>
+              <span class="dim">doi:10.7498/aps.75.20260538</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. 末尾 -->
+    <p class="updated">
+      <span>
+        <span class="zh">最后更新：2026 年 12 月</span>
+        <span class="en">Last updated: Dec. 2026</span>
+      </span>
+      <span>© 2026 郭立本 Liben Guo</span>
+    </p>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var d = document.documentElement;
+
+  document.getElementById('langBtn').addEventListener('click', function () {
+    var next = d.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    d.setAttribute('data-lang', next);
+    d.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+    try { localStorage.setItem('lang', next); } catch (e) {}
+  });
+
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    d.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* 论文排序：默认按书写顺序；最新 / 最早按 data-date 排序，并重新编号 */
+  (function () {
+    var list = document.getElementById('pubList');
+    var btns = document.querySelectorAll('.sort button');
+    if (!list || !btns.length) return;
+    var items = [].slice.call(list.querySelectorAll('.pub'));
+
+    function apply(mode) {
+      var arr = items.slice();
+      if (mode === 'new' || mode === 'old') {
+        arr.sort(function (a, b) {
+          var x = a.getAttribute('data-date') || '';
+          var y = b.getAttribute('data-date') || '';
+          return mode === 'new' ? y.localeCompare(x) : x.localeCompare(y);
+        });
+      }
+      arr.forEach(function (el, i) {
+        list.appendChild(el);
+        var num = el.querySelector('.num');
+        if (num) { num.textContent = '[' + (i + 1) + ']'; }
+      });
+      [].forEach.call(btns, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-sort') === mode ? 'true' : 'false');
+      });
+    }
+
+    [].forEach.call(btns, function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-sort')); });
+    });
+  })();
+})();
+</script>
+
+</body>
+</html>
